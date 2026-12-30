@@ -118,6 +118,18 @@ public class AccountResourceIntTest {
     }
 
     @Test
+    public void testAuthenticatedUserWithMaliciousRemoteUser() throws Exception {
+        restUserMockMvc.perform(get("/api/authenticate")
+            .with(request -> {
+                request.setRemoteUser("<script>alert(\"xss\")</script>");
+                return request;
+            })
+            .accept(MediaType.APPLICATION_JSON))
+            .andExpect(status().isOk())
+            .andExpect(content().string("&lt;script&gt;alert(&quot;xss&quot;)&lt;/script&gt;"));
+    }
+
+    @Test
     public void testGetExistingAccount() throws Exception {
         Set<Authority> authorities = new HashSet<>();
         Authority authority = new Authority();
