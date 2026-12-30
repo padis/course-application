@@ -14,7 +14,7 @@
         "@angular/forms": "7.2.4",
         "@angular/platform-browser": "7.2.4",
         "@angular/platform-browser-dynamic": "7.2.4",
-        "@angular/router": "7.2.4",
+        "@angular/router": "22.2.0",
         "@fortawesome/angular-fontawesome": "0.3.0",
         "@fortawesome/fontawesome-svg-core": "1.2.14",
         "@fortawesome/free-solid-svg-icons": "5.7.1",
