@@ -84,10 +84,10 @@ public class AccountResource {
      * @return the login if the user is authenticated
      */
     @GetMapping("/authenticate")
-    public String isAuthenticated(HttpServletRequest request) {
-        log.debug("REST request to check if the current user is authenticated");
-        String remoteUser = request.getRemoteUser();
-        return remoteUser != null ? HtmlUtils.htmlEscape(remoteUser) : "";
+    public ResponseEntity<String> isAuthenticated(HttpServletRequest request) {
+    log.debug("REST request to check authentication");
+
+    return ResponseEntity.ok(request.getRemoteUser());
     }
 
     /**
