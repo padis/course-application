@@ -37,8 +37,8 @@ describe('Component Tests', () => {
             });
 
             it('should count punctuation but not whitespace as symbols', () => {
-                expect(comp.measureStrength('!a')).toBeGreaterThan(comp.measureStrength('aa'));
-                expect(comp.measureStrength(' a')).toBe(comp.measureStrength('aa'));
+                expect(comp.measureStrength('!aaaaaa')).toBeGreaterThan(comp.measureStrength('aaaaaaaa'));
+                expect(comp.measureStrength(' aaa aaa')).toBe(comp.measureStrength('aaaaaaaa'));
             });
 
             it('should change the color based on strength', () => {
