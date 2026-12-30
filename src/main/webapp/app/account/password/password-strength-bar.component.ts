@@ -22,7 +22,7 @@ export class PasswordStrengthBarComponent {
 
     measureStrength(p: string): number {
         let force = 0;
-        const regex = /[$\-\/:...]/g;
+        const regex = /[^a-zA-Z0-9\s]/;
         const lowerLetters = /[a-z]+/.test(p);
         const upperLetters = /[A-Z]+/.test(p);
         const numbers = /[0-9]+/.test(p);

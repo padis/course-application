@@ -36,6 +36,11 @@ describe('Component Tests', () => {
                 expect(comp.measureStrength('Aa090(**)+-07365')).toBeGreaterThanOrEqual(comp.measureStrength('Aa090(**)'));
             });
 
+            it('should count punctuation but not whitespace as symbols', () => {
+                expect(comp.measureStrength('!aaaaaa')).toBeGreaterThan(comp.measureStrength('aaaaaaaa'));
+                expect(comp.measureStrength(' aaa aaa')).toBe(comp.measureStrength('aaaaaaaa'));
+            });
+
             it('should change the color based on strength', () => {
                 expect(comp.getColor(0).col).toBe(comp.colors[0]);
                 expect(comp.getColor(11).col).toBe(comp.colors[1]);
